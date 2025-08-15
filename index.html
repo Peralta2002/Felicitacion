@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Feliz Cumpleaños, Cris.</title>
+    <title>Feliz Cumpleaños, Criss. </title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -17,7 +17,7 @@
             Hoy celebro a la persona más increíble que conozco. Gracias por estar siempre a mi lado, 
             por tus risas, tus consejos y por ser esa amiga que llena mi vida de alegría. 
             Que este día esté lleno de amor, sorpresas bonitas y momentos inolvidables. 
-            Te mereces todo lo mejor del mundo y más, te adoro.❤️
+            Te mereces todo lo mejor del mundo y más, te adoro. ❤️
         </p>
         <div class="flowers">
             <div class="flower">
@@ -45,22 +45,27 @@
                 <div class="center"></div>
             </div>
         </div>
+        <p class="hint">✨ Toca la tarjeta para activar la música 🎹</p>
     </div>
 
-    <!-- Música desde link online -->
-    <audio id="audio" loop>
-        <source src="https://youtu.be/wawwyLgRgLg?si=xNeU7fychtfuDK_u" type="audio/mpeg">
+    <!-- Música desde link online con autoplay muted -->
+    <audio id="audio" loop autoplay muted>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
     </audio>
 
     <!-- Script para confeti y música -->
     <script>
-        // Música
         const audio = document.getElementById('audio');
         const card = document.getElementById('card');
+
+        // Al primer clic, se desmuta y empieza la música
         card.addEventListener('click', () => {
-            audio.play().catch(() => {
-                console.log("La música necesita interacción del usuario para reproducirse.");
-            });
+            if (audio.muted) {
+                audio.muted = false;
+                audio.play().catch(() => {
+                    console.log("Hubo un problema reproduciendo la música.");
+                });
+            }
         });
 
         // Confeti
