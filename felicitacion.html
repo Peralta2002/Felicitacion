@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz Cumpleaños, Cris.</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Confeti -->
+    <div id="confetti"></div>
+
+    <!-- Tarjeta de felicitación -->
+    <div class="card" id="card">
+        <h1>¡Feliz Cumpleaños, hermosa!</h1>
+        <p>
+            Hoy celebro a la persona más increíble que conozco. Gracias por estar siempre a mi lado, 
+            por tus risas, tus consejos y por ser esa amiga que llena mi vida de alegría. 
+            Que este día esté lleno de amor, sorpresas bonitas y momentos inolvidables. 
+            Te mereces todo lo mejor del mundo y más, te adoro.❤️
+        </p>
+        <div class="flowers">
+            <div class="flower">
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="center"></div>
+            </div>
+            <div class="flower">
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="center"></div>
+            </div>
+            <div class="flower">
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="center"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Música desde link online -->
+    <audio id="audio" loop>
+        <source src="https://youtu.be/wawwyLgRgLg?si=xNeU7fychtfuDK_u" type="audio/mpeg">
+    </audio>
+
+    <!-- Script para confeti y música -->
+    <script>
+        // Música
+        const audio = document.getElementById('audio');
+        const card = document.getElementById('card');
+        card.addEventListener('click', () => {
+            audio.play().catch(() => {
+                console.log("La música necesita interacción del usuario para reproducirse.");
+            });
+        });
+
+        // Confeti
+        const confettiContainer = document.getElementById('confetti');
+        const colors = ['#ff0000', '#000000', '#ff6666', '#ff9999'];
+        for(let i = 0; i < 100; i++) {
+            const confetti = document.createElement('div');
+            confetti.classList.add('confetti-piece');
+            confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+            confetti.style.left = Math.random() * 100 + 'vw';
+            confetti.style.animationDuration = (2 + Math.random() * 3) + 's';
+            confetti.style.width = confetti.style.height = (5 + Math.random() * 10) + 'px';
+            confettiContainer.appendChild(confetti);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,130 @@
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #ffe6e6, #ffcccc);
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+}
+
+/* Confeti */
+#confetti {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.confetti-piece {
+    position: absolute;
+    opacity: 0.8;
+    border-radius: 50%;
+    animation-name: fall;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+}
+
+@keyframes fall {
+    0% { transform: translateY(-10px) rotate(0deg); }
+    100% { transform: translateY(110vh) rotate(360deg); }
+}
+
+/* Tarjeta */
+.card {
+    background: #fff8f8;
+    border: 2px solid #ff0000;
+    border-radius: 20px;
+    padding: 40px;
+    text-align: center;
+    width: 90%;
+    max-width: 600px;
+    color: #000;
+    box-shadow: 0 0 25px #ff0000;
+    position: relative;
+    cursor: pointer;
+    z-index: 2;
+    transition: transform 0.2s;
+}
+
+.card:hover {
+    transform: scale(1.02);
+}
+
+h1 {
+    color: #ff0000;
+    margin-bottom: 20px;
+    font-size: 2em;
+}
+
+p {
+    margin-bottom: 30px;
+    font-size: 1.2em;
+    line-height: 1.5em;
+}
+
+.hint {
+    font-size: 0.9em;
+    color: #ff6666;
+    margin-top: 20px;
+}
+
+/* Contenedor de flores */
+.flowers {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-bottom: 20px;
+}
+
+/* Flor */
+.flower {
+    position: relative;
+    width: 60px;
+    height: 60px;
+}
+
+/* Pétalos */
+.petal {
+    position: absolute;
+    width: 25px;
+    height: 25px;
+    background: #ff0000;
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    margin: -12.5px;
+}
+
+.petal:nth-child(1) { transform: rotate(0deg) translate(25px); }
+.petal:nth-child(2) { transform: rotate(72deg) translate(25px); }
+.petal:nth-child(3) { transform: rotate(144deg) translate(25px); }
+.petal:nth-child(4) { transform: rotate(216deg) translate(25px); }
+.petal:nth-child(5) { transform: rotate(288deg) translate(25px); }
+
+/* Centro de la flor */
+.center {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: #000;
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+/* Animación flotante */
+.flower {
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
